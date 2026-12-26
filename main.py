@@ -1,17 +1,23 @@
-"""Coffee note entry: print it, then mirror to /output."""
-import os
+"""A passive-aggressive note for whoever left two drops in the pot."""
 
-TEXT = "Two drops left? Congrats, you brewed homeopathic coffee. Finish it or make a pot."
+import sys
+from pathlib import Path
+
+NOTE = (
+    "Two drops left? Congrats, you brewed homeopathic coffee. "
+    "Finish it or make a pot."
+)
 
 
 def main() -> None:
-    print(TEXT)
+    sys.stdout.write(NOTE + "\n")
+    sys.stdout.flush()
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(TEXT + "\n")
+        target = Path("/output/entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(NOTE + "\n", encoding="utf-8")
     except OSError:
-        pass
+        pass  # no writable /output on a plain local run is fine
 
 
 if __name__ == "__main__":
